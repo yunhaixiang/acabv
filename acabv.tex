@@ -1,0 +1,97 @@
+\documentclass[11pt]{amsart}
+
+% ---------- basic packages ----------
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathrsfs}
+\usepackage{mathabx}
+\usepackage{tikz-cd}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[nameinlink]{cleveref}
+\usepackage{caption}
+\usepackage{euscript}
+\usepackage{palatino}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+  \newtheorem{theorem}{Theorem}[section]
+  \newtheorem{lemma}[theorem]{Lemma}
+  \newtheorem{proposition}[theorem]{Proposition}
+  \newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+  \newtheorem{definition}[theorem]{Definition}
+  \newtheorem{example}[theorem]{Example}
+  \newtheorem{exercise}[theorem]{Exercise}
+\theoremstyle{remark}
+  \newtheorem{remark}[theorem]{Remark}
+  \newtheorem{convention}[theorem]{Convention}
+
+% ---------- custom macros ----------
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\Spec}{\mathrm{Spec}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\Lie}{\mathrm{Lie}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+
+%%% --- Bibliography setup -------------------------------------
+\usepackage[
+  backend=biber,     % run `biber <jobname>` to build the .bbl
+  style=alphabetic,  % e.g. [Bor91]
+  sorting=nyt        % name-year-title ordering in the bibliography
+]{biblatex}
+
+% Your .bib file — change the file name if you like
+\addbibresource{references.bib}
+%%% ------------------------------------------------------------
+% --- list & link setup ----------------------------------------
+\usepackage{enumitem}   % nicer list control
+\captionsetup[table]{position=above,font=normalfont,labelfont=bf}
+
+% 1. How the label LOOKS in the PDF
+\setlist[enumerate,1]{label=(\textit{\roman*}), ref=\roman*}
+
+% 2. How the label is STORED in the .aux (must be unique)
+\makeatletter
+%   printed        hyperlink anchor (section#.item#)
+\renewcommand*{\theHenumi}{\thesection.\arabic{enumi}}
+\makeatother
+% --------------------------------------------------------------
+% --- Language & hyphenation patterns ---
+\usepackage[main=english]{babel} % or polyglossia with \setmainlanguage{english}
+
+% Let TeX consider hyphenation immediately (skip the no-hyphen pass)
+\pretolerance=-1
+% Reasonable tolerance for line badness (tweak if you see overfulls)
+\tolerance=100
+
+% Encourage hyphenation a bit more
+\hyphenpenalty=10        % default is 50 (lower = more hyphenation)
+\exhyphenpenalty=10      % after explicit hyphens
+\lefthyphenmin=2
+\righthyphenmin=2
+
+% --- Make spaces less rubbery (reduce stretch/shrink) ---
+% Works across font changes (LaTeX 2020+):
+\AddToHook{cmd/selectfont}{%
+  \fontdimen3\font=0.1\fontdimen2\font % stretch  = 20% of normal space
+  \fontdimen4\font=0.1\fontdimen2\font % shrink   = 10% of normal space
+}
+
+% --- Micro-typography to avoid ugly gaps without widening spaces ---
+\usepackage[protrusion=true,expansion=true]{microtype}
+
+% ---------- metadata ----------
+\title{Algebraic Curves and Abelian Varieties}
+\author{Yunhai Xiang}
+\date{\today}
+
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\newpage
+
+\printbibliography
+\end{document}
