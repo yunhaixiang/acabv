@@ -1,1 +1,5 @@
 \babel@toc {english}{}\relax 
+\contentsline {chapter}{Introduction}{i}{chapter*.1}%
+\contentsline {chapter}{Notation}{ii}{chapter*.2}%
+\contentsline {chapter}{\numberline {1}Classical Varieties}{1}{chapter.1}%
+\contentsline {chapter}{\numberline {A}Appendix}{2}{appendix.A}%

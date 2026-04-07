@@ -1,7 +1,9 @@
-\documentclass[11pt]{amsart}
+\documentclass[11pt,oneside]{book}
 
 % ---------- basic packages ----------
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
 \usepackage{amsmath,amsthm,amssymb,mathrsfs}
 \usepackage{mathabx}
 \usepackage{tikz-cd}
@@ -9,7 +11,7 @@
 \usepackage[nameinlink]{cleveref}
 \usepackage{caption}
 \usepackage{euscript}
-\usepackage{palatino}
+\usepackage[sc]{mathpazo}
 
 % ---------- theorem environments ----------
 \theoremstyle{plain}
@@ -21,9 +23,14 @@
   \newtheorem{definition}[theorem]{Definition}
   \newtheorem{example}[theorem]{Example}
   \newtheorem{exercise}[theorem]{Exercise}
+  \newtheorem{question}[theorem]{Question}
 \theoremstyle{remark}
   \newtheorem{remark}[theorem]{Remark}
   \newtheorem{convention}[theorem]{Convention}
+  \newenvironment{mathremark}[1][]%
+    {\refstepcounter{theorem}\par\medskip\noindent
+     \textbf{\if\relax\detokenize{#1}\relax\else#1 \fi\thetheorem. }\ignorespaces}%
+    {\par\medskip}
 
 % ---------- custom macros ----------
 \newcommand{\Gal}{\mathrm{Gal}}
@@ -80,18 +87,61 @@
 
 % --- Micro-typography to avoid ugly gaps without widening spaces ---
 \usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage{xcolor}
 
 % ---------- metadata ----------
-\title{Algebraic Curves and Abelian Varieties}
+\newcommand{\booktitle}{Algebraic Curves and Abelian Varieties}
+\title{\booktitle}
 \author{Yunhai Xiang}
 \date{\today}
 
+\definecolor{coverink}{RGB}{24, 44, 76}
+
+\newcommand{\makebookcover}{%
+  \begin{titlepage}
+    \thispagestyle{empty}
+    \newgeometry{top=1.2in,bottom=1.2in,left=1.1in,right=1.1in}
+    \color{coverink}
+    \centering
+    \vspace*{0.18\textheight}
+    {\fontsize{24}{30}\selectfont\bfseries
+    \booktitle\par}
+
+    \vspace{2.2cm}
+    {\Large Yunhai Xiang\par}
+
+    \vfill
+    \restoregeometry
+  \end{titlepage}
+}
 
 \begin{document}
-\maketitle
+
+\frontmatter
+\makebookcover
+\chapter*{Introduction}
+\addcontentsline{toc}{chapter}{Introduction}
+
+\chapter*{Notation}
+\addcontentsline{toc}{chapter}{Notation}
+
 \tableofcontents
 
-\newpage
+\mainmatter
 
-\printbibliography
+\chapter{Classical Varieties}
+\textit{Varieties} (or \textit{algebraic varieties}) are spaces cut out by polynomials: they are the vanishing loci of a family of multivariate polynomials. 
+We demonstrate the usefulness of this idea with the following simple number theory question, before we introduce the notion formally. 
+\begin{question}
+  What are the integers solutions $(a,b,c)\in\mathbb Z^3$ to the equation $a^2+b^2=c^2$? It suffice to find all coprime solutions $(a,b,c)$ since other solutions are multiples of them. 
+\end{question}
+
+The most natural solution of this question comes from viewing the equation geometrically. Indeed, if we assume $c\ne 0$, then dividing $c^2$ on both sides of $a^2+b^2=c^2$ we get $\left(\frac{a}{c}\right)^2+\left(\frac{b}{c}\right)^2=1$, so the points $(x,y)=\left(\frac{a}{c},\frac{b}{c}\right)$ lie on the unit circle.  
+So the problem becomes, how does one find all rational points (i.e. points with rational coordinates) on the unit circle?
+
+\appendix
+\chapter{Appendix}
+
+\backmatter
+\printbibliography[heading=bibintoc,title={Bibliography}]
 \end{document}
